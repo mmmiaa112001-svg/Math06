@@ -1,0 +1,915 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الفترة الثانية لمادة الرياضيات الترم الأول</title>
+    <!-- تحميل Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f1f5f9;
+            user-select: none; /* منع تحديد النص لتعزيز بيئة الاختبار */
+        }
+
+        /* تنسيق الكسر الاعتيادي ليكون بسط فوق مقام بشكل رياضي أنيق */
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 6px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+        .fraction .num {
+            border-bottom: 2px solid currentColor;
+            padding: 0 5px 2px 5px;
+        }
+        .fraction .den {
+            padding: 2px 5px 0 5px;
+        }
+
+        /* حركات انتقالية ناعمة */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800 antialiased">
+
+    <!-- الشريط العلوي الثابت -->
+    <header class="bg-gradient-to-l from-blue-800 via-blue-700 to-indigo-800 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/15 p-2 rounded-xl backdrop-blur-sm border border-white/20">
+                    <!-- أيقونة رياضيات -->
+                    <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold leading-tight">اختبار الفترة الثانية لمادة الرياضيات</h1>
+                    <p class="text-xs text-blue-100 font-medium">الترم الأول • الصف السادس الابتدائي</p>
+                </div>
+            </div>
+            <!-- زر سري للمعلم لإعادة ضبط الاختبار -->
+            <button onclick="openTeacherModal()" title="إعدادات المعلم" class="p-2 rounded-lg text-blue-200 hover:text-white hover:bg-white/10 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 py-6">
+
+        <!-- 1. شاشة البداية (تسجيل الدخول) -->
+        <section id="welcome-screen" class="fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+                <div class="bg-blue-50/70 px-6 py-6 border-b border-blue-100 text-center">
+                    <span class="inline-block bg-blue-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full mb-3 shadow-sm">
+                        الصف السادس الابتدائي
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+                        اختبار الفترة الثانية لمادة الرياضيات الترم الأول
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        إعداد الأستاذ: <span class="font-bold text-blue-700">إبراهيم</span>
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- صندوق التعليمات -->
+                    <div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-2xl">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div class="text-sm text-amber-900 space-y-1.5">
+                                <p class="font-extrabold text-base">تعليمات هامة قبل البدء:</p>
+                                <p class="leading-relaxed font-medium">
+                                    أجب عن جميع الأسئلة بمفردك، وبعد الانتهاء اضغط على زر إرسال النتيجة عبر الواتساب للأستاذ إبراهيم.
+                                </p>
+                                <ul class="list-disc list-inside text-xs text-amber-800 pt-1 space-y-1">
+                                    <li>يتكون الاختبار من ٢٠ سؤالاً (٢٠ درجة).</li>
+                                    <li>يُسمح بتقديم الاختبار مرة واحدة فقط لكل طالب.</li>
+                                    <li>تأكد من مراجعة جميع إجاباتك قبل الضغط على زر التسليم النهائي.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- حقل إدخال اسم الطالب -->
+                    <div class="space-y-2">
+                        <label for="student-name-input" class="block text-sm font-extrabold text-slate-700">
+                            اسم الطالب الثلاثي <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="student-name-input" placeholder="اكتب اسمك الثلاثي هنا..." 
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none transition text-base font-bold text-slate-800 placeholder:font-normal placeholder:text-slate-400">
+                        <p id="name-error-msg" class="hidden text-red-600 text-xs font-bold flex items-center gap-1 pt-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+                            يرجى كتابة اسم الطالب الثلاثي أولاً لبدء الاختبار.
+                        </p>
+                    </div>
+
+                    <!-- زر بدء الاختبار -->
+                    <button onclick="startExam()" 
+                        class="w-full bg-gradient-to-l from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 active:scale-[0.99] text-white font-extrabold text-lg py-4 px-6 rounded-2xl shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2">
+                        <span>ابدأ الاختبار الآن</span>
+                        <svg class="w-6 h-6 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. شاشة الاختبار التفاعلي -->
+        <section id="exam-screen" class="hidden space-y-5 fade-in">
+            <!-- شريط معلومات الطالب والتقدم -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-slate-500">الطالب:</span>
+                        <span id="display-student-name" class="font-extrabold text-slate-800"></span>
+                    </div>
+                    <div class="bg-blue-50 text-blue-700 px-3 py-1 rounded-xl font-extrabold text-xs">
+                        تمت الإجابة على <span id="answered-count">٠</span> من ٢٠
+                    </div>
+                </div>
+                
+                <!-- شريط التقدم المرئي -->
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-l from-blue-600 to-indigo-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- أرقام الأسئلة للتنقل السريع -->
+                <div id="question-nav-grid" class="grid grid-cols-10 gap-1.5 pt-1">
+                    <!-- يتم توليد الأزرار برمجياً -->
+                </div>
+            </div>
+
+            <!-- بطاقة السؤال الحالي -->
+            <div id="question-card" class="bg-white rounded-3xl shadow-lg border border-slate-100 p-5 sm:p-8 transition-all">
+                <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                    <span id="section-badge" class="bg-indigo-50 text-indigo-700 text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-xl">
+                        السؤال الأول: اختر الإجابة الصحيحة
+                    </span>
+                    <span id="question-number-badge" class="bg-slate-800 text-white text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-xl">
+                        سؤال ١ / ٢٠
+                    </span>
+                </div>
+
+                <!-- نص السؤال -->
+                <div id="question-text" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-relaxed my-6 min-h-[70px] flex items-center">
+                    <!-- نص السؤال يظهر هنا -->
+            <!-- الشريط العلوي الثابت -->
+            <div class="sticky top-[68px] z-20 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-md border border-slate-200/80 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-slate-500">الطالب:</span>
+                        <span id="display-student-name" class="font-extrabold text-slate-800"></span>
+                    </div>
+                    <div class="bg-blue-50 text-blue-700 px-3 py-1 rounded-xl font-extrabold text-xs">
+                        تمت الإجابة على <span id="answered-count">٠</span> من ٢٠
+                    </div>
+                </div>
+                
+                <!-- شريط التقدم المرئي -->
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-l from-blue-600 to-indigo-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- حاوية جميع الأسئلة في صفحة واحدة متسلسلة -->
+            <div id="all-questions-container" class="space-y-6">
+                <!-- يتم توليد الأسئلة والأقسام برمجياً هنا -->
+            </div>
+
+            <!-- زر التسليم النهائي في نهاية الصفحة -->
+            <div class="pt-4 pb-6">
+                <button id="submit-btn" onclick="attemptSubmitExam()" 
+                    class="w-full bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99] text-white font-black text-lg sm:text-xl py-4 px-8 rounded-2xl shadow-xl shadow-emerald-600/30 transition flex items-center justify-center gap-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span>تسليم الاختبار وعرض النتيجة</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. شاشة النتيجة والمراجعة النهائية -->
+        <section id="result-screen" class="hidden space-y-6 fade-in">
+            <!-- بطاقة النتيجة الرئيسية -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden text-center">
+                <div class="bg-gradient-to-b from-blue-50 to-white px-6 pt-8 pb-6">
+                    <div id="score-icon-wrapper" class="w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4 shadow-inner">
+                        <svg class="w-11 h-11" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-black text-slate-900 mb-1">تم تسليم الاختبار بنجاح!</h2>
+                    <p class="text-slate-600 font-bold text-base">الطالب: <span id="result-student-name" class="text-blue-700"></span></p>
+                    
+                    <!-- الدرجة -->
+                    <div class="my-6 inline-flex flex-col items-center bg-slate-50 border-2 border-slate-200/80 rounded-3xl px-8 py-5">
+                        <span class="text-xs font-bold text-slate-500 mb-1">الدرجة النهائية</span>
+                        <div class="text-4xl sm:text-5xl font-black text-blue-700 tracking-tight">
+                            <span id="final-score-ar">٢٠</span> <span class="text-2xl text-slate-400 font-bold">/ ٢٠</span>
+                        </div>
+                        <div id="grade-badge" class="mt-2.5 px-4 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
+                            ممتاز
+                        </div>
+                    </div>
+
+                    <!-- تنبيه إرسال الواتساب -->
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 mb-5 max-w-lg mx-auto">
+                        <p class="text-sm font-bold text-emerald-900 mb-3">
+                            خطوة أخيرة مطلوبة: اضغط على الزر بالأسفل لإرسال نتيجتك مباشرة إلى الأستاذ إبراهيم عبر الواتساب.
+                        </p>
+                        <button onclick="sendToWhatsApp()" 
+                            class="w-full bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.99] text-white font-extrabold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-lg shadow-emerald-500/30 transition flex items-center justify-center gap-3">
+                            <!-- أيقونة واتساب -->
+                            <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                            </svg>
+                            <span>إرسال النتيجة إلى أ. إبراهيم عبر الواتساب</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم مراجعة الإجابات التفصيلية -->
+            <div class="bg-white rounded-3xl shadow-lg border border-slate-100 p-5 sm:p-6">
+                <h3 class="text-lg font-black text-slate-800 mb-4 pb-3 border-b border-slate-100 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                    </svg>
+                    <span>مراجعة إجاباتك التفصيلية</span>
+                </h3>
+                <div id="review-list" class="space-y-3">
+                    <!-- يتم توليد بطاقات المراجعة برمجياً -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="text-center py-4 text-xs text-slate-400 font-medium">
+        اختبار الفترة الثانية لمادة الرياضيات الترم الأول • أ. إبراهيم (+966 59 075 8867)
+    </footer>
+
+    <!-- نافذة منبثقة مخصصة (للتنبيهات وتأكيد التسليم وإعدادات المعلم) -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <h3 id="modal-title" class="text-xl font-black text-slate-900 mb-2">تنبيه</h3>
+            <div id="modal-body" class="text-slate-600 text-sm leading-relaxed mb-6"></div>
+            <div id="modal-actions" class="flex items-center justify-end gap-3"></div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // بيانات الأسئلة والإجابات (مطابقة حرفياً للورقة واتجاهها من اليمين لليسار)
+        // ==========================================
+        const questionsData = [
+            // القسم الأول: السؤال الأول (صح أو خطأ) - 10 أسئلة
+            {
+                id: 1,
+                section: "السؤال الأول: اختر الإجابة الصحيحة",
+                textHtml: "القاسم المشترك الأكبر للأعداد ١٢، ٨، ٦ هو ٢",
+                options: ["✓ (صح)", "✗ (خطأ)"],
+                correctIndex: 0
+            },
+            {
+                id: 2,
+                section: "السؤال الأول: اختر الإجابة الصحيحة",
+                textHtml: "المتوسط الحسابي للأعداد ٣، ٤، ٥ هو ٤",
+                options: ["✓ (صح)", "✗ (خطأ)"],
+                correctIndex: 0
+            },
+            {
+                id: 3,
+                section: "السؤال الأول: اختر الإجابة الصحيحة",
+                textHtml: "المضاعف المشترك الأصغر للأعداد ٤، ٦، ٨ هو ١٢",
+                options: ["✓ (صح)", "✗ (خطأ)"],
+                correctIndex: 1
+            },
+            {
+                id: 4,
+                section: "السؤال الأول: اختر الإجابة الصحيحة",
+                textHtml: "٤,٥١ ، ٤,٣١ ، ٤,٣٠ ، ٤,١٤ مرتبة ترتيب تنازلي",
+                options: ["✓ (صح)", "✗ (خطأ)"],
+                correctIndex: 0
+            },
+            {
+                id: 5,
+                section: "السؤال الأول: اختر الإجابة الصحيحة",
+                textHtml: "عند تقريب العدد ٦,٥٤ لأقرب جزء من عشرة يعطي ٦,٥",
+                options: ["✓ (صح)", "✗ (خطأ)"],
+                correctIndex: 0
+            },
+            {
+                id: 6,
+                section: "السؤال الأول: اختر الإجابة الصحيحة",
+                textHtml: "إذا كانت ن = ٤ فقيمة ٣ن + ٦ هي ١٨",
+                options: ["✓ (صح)", "✗ (خطأ)"],
+                correctIndex: 0
+            },
+            {
+                id: 7,
+                section: "السؤال الأول: اختر الإجابة الصحيحة",
+                textHtml: "المنوال للأعداد ٧، ٦، ٩، ٧ هو ٧",
+                options: ["✓ (صح)", "✗ (خطأ)"],
+                correctIndex: 0
+            },
+            {
+                id: 8,
+                section: "السؤال الأول: اختر الإجابة الصحيحة",
+                textHtml: "عدد الطرق المختلفة لجلوس ٣ أشخاص بجوار بعضهم ٣",
+                options: ["✓ (صح)", "✗ (خطأ)"],
+                correctIndex: 1
+            },
+            {
+                id: 9,
+                section: "السؤال الأول: اختر الإجابة الصحيحة",
+                textHtml: `<span class="inline-flex items-center gap-2"><span>٠,٣</span> <span>=</span> <span class="fraction"><span class="num">٣</span><span class="den">١٠</span></span></span>`,
+                options: ["✓ (صح)", "✗ (خطأ)"],
+                correctIndex: 0
+            },
+            {
+                id: 10,
+                section: "السؤال الأول: اختر الإجابة الصحيحة",
+                textHtml: `<span class="inline-flex items-center gap-2"><span>٠,٤٥</span> <span>=</span> <span class="fraction"><span class="num">٨</span><span class="den">٢٠</span></span></span>`,
+                options: ["✓ (صح)", "✗ (خطأ)"],
+                correctIndex: 1
+            },
+
+            // القسم الثاني: السؤال الثاني (اختر الإجابة الصحيحة من بين الخيارات) - 10 أسئلة
+            {
+                id: 11,
+                section: "السؤال الثاني: اختر الإجابة الصحيحة من بين الخيارات",
+                textHtml: "عدد خطوات حل المسألة:",
+                options: ["٥", "٢", "٦", "٤"],
+                correctIndex: 3
+            },
+            {
+                id: 12,
+                section: "السؤال الثاني: اختر الإجابة الصحيحة من بين الخيارات",
+                textHtml: "أي الأعداد الآتية أولي:",
+                options: ["١٠", "٢٠", "٢٧", "١٣"],
+                correctIndex: 3
+            },
+            {
+                id: 13,
+                section: "السؤال الثاني: اختر الإجابة الصحيحة من بين الخيارات",
+                textHtml: `<span class="inline-block">٥ × ٣ + ١٥ =</span>`,
+                options: ["٣٠", "٤٠", "٢٢٥", "٥٠٠"],
+                correctIndex: 0
+            },
+            {
+                id: 14,
+                section: "السؤال الثاني: اختر الإجابة الصحيحة من بين الخيارات",
+                textHtml: "سبعة تربيع تساوي:",
+                options: ["٤٩", "١٤", "٥١", "٤٢"],
+                correctIndex: 0
+            },
+            {
+                id: 15,
+                section: "السؤال الثاني: اختر الإجابة الصحيحة من بين الخيارات",
+                textHtml: `<span class="inline-flex items-center gap-3"><span>٠,٢</span> <span class="w-9 h-9 rounded-full border-2 border-blue-600 inline-flex items-center justify-center text-blue-600 text-base">؟</span> <span>٢,٠٠</span></span>`,
+                options: ["=", "<", ">", "+"],
+                correctIndex: 1
+            },
+            {
+                id: 16,
+                section: "السؤال الثاني: اختر الإجابة الصحيحة من بين الخيارات",
+                textHtml: `تقدير جمع العددين للحد الأدنى: <span class="inline-block mx-1">٨٣,٤٥ + ٢٥,٦٢</span> يساوي:`,
+                options: ["٧٠", "٦٠", "١٠٠", "١١٠"],
+                correctIndex: 2
+            },
+            {
+                id: 17,
+                section: "السؤال الثاني: اختر الإجابة الصحيحة من بين الخيارات",
+                textHtml: `<span class="inline-block">١٠,٢٧ - ٦</span> يساوي:`,
+                options: ["٤,٢٧", "٥,٢٧", "٣,٢٧", "٢,٢٧"],
+                correctIndex: 0
+            },
+            {
+                id: 18,
+                section: "السؤال الثاني: اختر الإجابة الصحيحة من بين الخيارات",
+                textHtml: `<span class="inline-block">٣,٤ × ٥ =</span>`,
+                options: ["١٩", "١٤", "١٦", "١٧"],
+                correctIndex: 3
+            },
+            {
+                id: 19,
+                section: "السؤال الثاني: اختر الإجابة الصحيحة من بين الخيارات",
+                textHtml: `<span class="inline-block">٦,٨ ÷ ٢ =</span>`,
+                options: ["٣٤", "٣,٤", "٤,٣", "٥,٢"],
+                correctIndex: 1
+            },
+            {
+                id: 20,
+                section: "السؤال الثاني: اختر الإجابة الصحيحة من بين الخيارات",
+                textHtml: `<span class="inline-block">٣٥,٥ ÷ ٠,٥ =</span>`,
+                options: ["٦١", "٧١", "٥١", "٤١"],
+                correctIndex: 1
+            }
+        ];
+
+        // ==========================================
+        // إدارة حالة التطبيق (State Management)
+        // ==========================================
+        const STORAGE_KEY = "math_exam_grade6_term1_p2_v2";
+        let state = {
+            studentName: "",
+            answers: new Array(questionsData.length).fill(null),
+            isSubmitted: false,
+            score: 0
+        };
+
+        // تحويل الأرقام الإنجليزية إلى أرقام عربية مشرقية
+        function toArabicDigits(num) {
+            const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return String(num).replace(/\d/g, d => arabicDigits[d]);
+        }
+
+        // عند تحميل الصفحة: التحقق من وجود اختبار محفوظ مسبقاً
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const savedData = localStorage.getItem(STORAGE_KEY);
+                if (savedData) {
+                    const parsed = JSON.parse(savedData);
+                    if (parsed && parsed.studentName) {
+                        state = parsed;
+                        if (state.isSubmitted) {
+                            showResultScreen();
+                            return;
+                        } else {
+                            // استكمال الاختبار إذا لم يُسلم بعد
+                            document.getElementById('welcome-screen').classList.add('hidden');
+                            document.getElementById('exam-screen').classList.remove('hidden');
+                            document.getElementById('display-student-name').textContent = state.studentName;
+                            renderAllQuestions();
+                            return;
+                        }
+                    }
+                }
+            } catch (e) {
+                console.error("Error reading localStorage:", e);
+            }
+        });
+
+        // حفظ الحالة في LocalStorage
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.error("Error saving to localStorage:", e);
+            }
+        }
+
+        // بدء الاختبار
+        function startExam() {
+            const input = document.getElementById('student-name-input');
+            const errorMsg = document.getElementById('name-error-msg');
+            const name = input.value.trim();
+
+            if (name.length < 3) {
+                errorMsg.classList.remove('hidden');
+                input.classList.add('border-red-500');
+                input.focus();
+                return;
+            }
+
+            errorMsg.classList.add('hidden');
+            input.classList.remove('border-red-500');
+
+            state.studentName = name;
+            state.answers = new Array(questionsData.length).fill(null);
+            state.isSubmitted = false;
+            saveState();
+
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('exam-screen').classList.remove('hidden');
+            document.getElementById('display-student-name').textContent = state.studentName;
+
+            renderAllQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // تحديث شريط التقدم وعدد الأسئلة المجابة
+        function updateProgress() {
+            const answeredCount = state.answers.filter(a => a !== null).length;
+            document.getElementById('answered-count').textContent = toArabicDigits(answeredCount);
+            
+            const percentage = (answeredCount / questionsData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+        }
+
+        // عرض جميع الأسئلة الـ 20 في صفحة واحدة متسلسلة
+        function renderAllQuestions() {
+            const container = document.getElementById('all-questions-container');
+            container.innerHTML = '';
+            let currentSection = "";
+
+            questionsData.forEach((q, qIdx) => {
+                // إضافة ترويسة القسم عند تغيّره (السؤال الأول / السؤال الثاني)
+                if (q.section !== currentSection) {
+                    currentSection = q.section;
+                    const sectionHeader = document.createElement('div');
+                    sectionHeader.className = "bg-gradient-to-l from-indigo-700 to-blue-800 text-white px-5 py-3.5 rounded-2xl shadow-md flex items-center gap-3 mt-2";
+                    sectionHeader.innerHTML = `
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-300 shrink-0"></span>
+                        <h3 class="text-base sm:text-lg font-black">${currentSection}</h3>
+                    `;
+                    container.appendChild(sectionHeader);
+                }
+
+                // إنشاء بطاقة السؤال
+                const card = document.createElement('div');
+                card.id = `question-card-${qIdx}`;
+                card.className = "bg-white rounded-3xl shadow-md border-2 border-slate-100 p-5 sm:p-6 transition-all";
+
+                // رأس السؤال: مربع رقم السؤال البارز على اليمين + نص السؤال منفصلاً عنه
+                const headerDiv = document.createElement('div');
+                headerDiv.className = "flex items-start gap-4 mb-5";
+                headerDiv.innerHTML = `
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-blue-800 text-white border-2 border-blue-950 shadow-md flex items-center justify-center text-xl sm:text-2xl font-black shrink-0 select-none">
+                        ${toArabicDigits(q.id)}
+                    </div>
+                    <div class="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed pt-2 flex-grow">
+                        ${q.textHtml}
+                    </div>
+                `;
+                card.appendChild(headerDiv);
+
+                // حاوية خيارات الإجابة
+                const optionsGrid = document.createElement('div');
+                optionsGrid.id = `options-grid-${qIdx}`;
+                optionsGrid.className = q.options.length === 2 
+                    ? "grid grid-cols-2 gap-3" 
+                    : "grid grid-cols-2 sm:grid-cols-4 gap-3";
+
+                q.options.forEach((optText, optIdx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.id = `opt-btn-${qIdx}-${optIdx}`;
+                    btn.onclick = () => selectOption(qIdx, optIdx);
+                    optionsGrid.appendChild(btn);
+                });
+
+                card.appendChild(optionsGrid);
+                container.appendChild(card);
+
+                // تحديث مظهر خيارات هذا السؤال
+                updateQuestionCardUI(qIdx);
+            });
+
+            updateProgress();
+        }
+
+        // تحديث مظهر أزرار الخيارات لسؤال محدد دون إعادة بناء الصفحة
+        function updateQuestionCardUI(qIdx) {
+            const q = questionsData[qIdx];
+            const selectedOpt = state.answers[qIdx];
+            const card = document.getElementById(`question-card-${qIdx}`);
+
+            if (card) {
+                if (selectedOpt !== null) {
+                    card.classList.remove('border-slate-100', 'border-red-400', 'bg-red-50/20');
+                    card.classList.add('border-blue-200');
+                } else {
+                    card.classList.remove('border-blue-200');
+                }
+            }
+
+            q.options.forEach((optText, optIdx) => {
+                const btn = document.getElementById(`opt-btn-${qIdx}-${optIdx}`);
+                if (!btn) return;
+
+                const isSelected = selectedOpt === optIdx;
+                btn.className = `p-3.5 rounded-2xl border-2 font-extrabold text-base sm:text-lg transition flex items-center justify-between gap-2 ${
+                    isSelected 
+                    ? 'border-blue-600 bg-blue-50 text-blue-900 shadow-sm' 
+                    : 'border-slate-200 bg-slate-50/50 hover:border-blue-300 hover:bg-white text-slate-800'
+                }`;
+
+                const radioCircle = `
+                    <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                        isSelected ? 'border-blue-600 bg-blue-600' : 'border-slate-300 bg-white'
+                    }">
+                        ${isSelected ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
+                    </span>
+                `;
+
+                btn.innerHTML = `
+                    <span class="flex-grow text-center">${optText}</span>
+                    ${radioCircle}
+                `;
+            });
+        }
+
+        // اختيار إجابة لسؤال معين
+        function selectOption(qIdx, optIdx) {
+            state.answers[qIdx] = optIdx;
+            saveState();
+            updateQuestionCardUI(qIdx);
+            updateProgress();
+        }
+
+        // محاولة تسليم الاختبار (التحقق من إجابة جميع الأسئلة)
+        function attemptSubmitExam() {
+            const unansweredIndices = [];
+            state.answers.forEach((ans, idx) => {
+                if (ans === null) unansweredIndices.push(idx + 1);
+            });
+
+            if (unansweredIndices.length > 0) {
+                const arList = unansweredIndices.map(n => toArabicDigits(n)).join(' ، ');
+                showModal(
+                    "تنبيه: يوجد أسئلة لم تُجب عليها",
+                    `<p class="mb-3">يرجى الإجابة على جميع الأسئلة العشرين قبل تسليم الاختبار.</p>
+                     <p class="font-bold text-red-600 bg-red-50 p-3 rounded-xl">أرقام الأسئلة المتبقية: ${arList}</p>`,
+                    [
+                        {
+                            text: "الانتقال لأول سؤال متبقٍ",
+                            primary: true,
+                            onClick: () => {
+                                closeModal();
+                                const firstUnansweredIdx = unansweredIndices[0] - 1;
+                                const targetCard = document.getElementById(`question-card-${firstUnansweredIdx}`);
+                                if (targetCard) {
+                                    targetCard.classList.add('border-red-400', 'bg-red-50/20');
+                                    targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                }
+                            }
+                        }
+                    ]
+                );
+                return;
+            }
+
+            // تأكيد التسليم النهائي
+            showModal(
+                "تأكيد تسليم الاختبار",
+                `<p>هل أنت متأكد من إنهاء الاختبار وتسليم إجاباتك؟</p>
+                 <p class="text-xs text-slate-500 mt-2">ملاحظة: لن تتمكن من تعديل إجاباتك بعد الضغط على تأكيد التسليم.</p>`,
+                [
+                    {
+                        text: "مراجعة الإجابات",
+                        primary: false,
+                        onClick: closeModal
+                    },
+                    {
+                        text: "نعم، تسليم الاختبار",
+                        primary: true,
+                        onClick: () => {
+                            closeModal();
+                            finalizeExam();
+                        }
+                    }
+                ]
+            );
+        }
+
+        // اعتماد النتيجة وحفظها نهائياً
+        function finalizeExam() {
+            let score = 0;
+            questionsData.forEach((q, idx) => {
+                if (state.answers[idx] === q.correctIndex) {
+                    score++;
+                }
+            });
+
+            state.score = score;
+            state.isSubmitted = true;
+            saveState();
+
+            showResultScreen();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // عرض شاشة النتيجة والمراجعة التفصيلية لجميع الأسئلة الـ 20
+        function showResultScreen() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('exam-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('result-student-name').textContent = state.studentName;
+            document.getElementById('final-score-ar').textContent = toArabicDigits(state.score);
+
+            // تحديد التقدير التشجيعي
+            const gradeBadge = document.getElementById('grade-badge');
+            const percentage = (state.score / questionsData.length) * 100;
+            if (percentage >= 90) {
+                gradeBadge.textContent = `ممتاز (${toArabicDigits(percentage)}%) - بارك الله فيك!`;
+                gradeBadge.className = "mt-2.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800";
+            } else if (percentage >= 80) {
+                gradeBadge.textContent = `جيد جداً (${toArabicDigits(percentage)}%) - أحسنت!`;
+                gradeBadge.className = "mt-2.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-blue-100 text-blue-800";
+            } else if (percentage >= 65) {
+                gradeBadge.textContent = `جيد (${toArabicDigits(percentage)}%)`;
+                gradeBadge.className = "mt-2.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800";
+            } else {
+                gradeBadge.textContent = `يحتاج إلى مراجعة (${toArabicDigits(percentage)}%)`;
+                gradeBadge.className = "mt-2.5 px-4 py-1.5 rounded-full text-xs font-extrabold bg-red-100 text-red-800";
+            }
+
+            // بناء قائمة مراجعة الأسئلة الـ 20 كاملة
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            questionsData.forEach((q, idx) => {
+                const userAnsIdx = state.answers[idx];
+                const isCorrect = userAnsIdx === q.correctIndex;
+                const userAnsText = userAnsIdx !== null ? q.options[userAnsIdx] : "لم يُجب";
+                const correctAnsText = q.options[q.correctIndex];
+
+                const item = document.createElement('div');
+                item.className = `p-4 sm:p-5 rounded-2xl border-2 ${
+                    isCorrect ? 'border-emerald-200 bg-emerald-50/40' : 'border-red-200 bg-red-50/40'
+                }`;
+
+                item.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-start gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-blue-800 text-white border border-blue-950 font-black text-base flex items-center justify-center shrink-0">
+                                ${toArabicDigits(q.id)}
+                            </span>
+                            <div class="font-extrabold text-slate-900 text-base sm:text-lg pt-1.5">
+                                ${q.textHtml}
+                            </div>
+                        </div>
+                        <span class="shrink-0 px-3 py-1 rounded-xl text-xs font-extrabold ${
+                            isCorrect ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-red-100 text-red-800 border border-red-300'
+                        }">
+                            ${isCorrect ? '✓ صحيح' : '✗ إجابتك خاطئة'}
+                        </span>
+                    </div>
+                    <div class="text-sm space-y-2 pt-2.5 border-t border-slate-200/70">
+                        <p class="text-slate-700 font-bold">
+                            إجابتك: 
+                            <span class="font-black px-2.5 py-0.5 rounded-lg ${isCorrect ? 'bg-emerald-100/80 text-emerald-800' : 'bg-red-100/80 text-red-800'}">
+                                ${userAnsText}
+                            </span>
+                        </p>
+                        ${!isCorrect ? `
+                        <div class="bg-emerald-100 border border-emerald-300 text-emerald-900 px-3.5 py-2.5 rounded-xl font-bold flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span>الإجابة الصحيحة: <strong class="font-black text-base">${correctAnsText}</strong></span>
+                        </div>` : ''}
+                    </div>
+                `;
+                reviewList.appendChild(item);
+            });
+        }
+
+        // ==========================================
+        // الإرسال المباشر عبر الواتساب للأستاذ إبراهيم
+        // ==========================================
+        function sendToWhatsApp() {
+            const phone = "966590758867";
+            const wrongQuestions = [];
+
+            questionsData.forEach((q, idx) => {
+                if (state.answers[idx] !== q.correctIndex) {
+                    wrongQuestions.push(toArabicDigits(q.id));
+                }
+            });
+
+            let detailsText = "";
+            if (wrongQuestions.length === 0) {
+                detailsText = "✅ أجاب على جميع الأسئلة بشكل صحيح.";
+            } else {
+                detailsText = `❌ أرقام الأسئلة الخاطئة: (${wrongQuestions.join(' ، ')})`;
+            }
+
+            const message = 
+`السلام عليكم أستاذ إبراهيم،
+تم الانتهاء من حل الاختبار:
+
+📘 *اختبار الفترة الثانية لمادة الرياضيات الترم الأول*
+👤 *اسم الطالب:* ${state.studentName}
+🏆 *الدرجة:* ${toArabicDigits(state.score)} من ٢٠
+${detailsText}`;
+
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // ==========================================
+        // أدوات النافذة المنبثقة وإعدادات المعلم
+        // ==========================================
+        function showModal(title, bodyHtml, buttons) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = bodyHtml;
+            
+            const actionsDiv = document.getElementById('modal-actions');
+            actionsDiv.innerHTML = '';
+
+            buttons.forEach(btnInfo => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = btnInfo.text;
+                btn.onclick = btnInfo.onClick;
+                btn.className = btnInfo.primary
+                    ? "bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-5 rounded-xl transition text-sm"
+                    : "bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 px-5 rounded-xl transition text-sm";
+                actionsDiv.appendChild(btn);
+            });
+
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        // نافذة المعلم لإعادة ضبط الاختبار برمز سري (1234)
+        function openTeacherModal() {
+            showModal(
+                "إعدادات المعلم (إعادة ضبط الاختبار)",
+                `<p class="mb-3 text-xs text-slate-500">أدخل الرمز السري للمعلم لمسح النتيجة المحفوظة وإتاحة الاختبار لطالب جديد على هذا الجهاز:</p>
+                 <input type="password" id="teacher-pin-input" placeholder="أدخل الرمز السري..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-blue-600 outline-none text-center font-bold tracking-widest">
+                 <p id="pin-error" class="hidden text-red-600 text-xs font-bold mt-2 text-center">الرمز السري غير صحيح!</p>`,
+                [
+                    {
+                        text: "إلغاء",
+                        primary: false,
+                        onClick: closeModal
+                    },
+                    {
+                        text: "إعادة ضبط",
+                        primary: true,
+                        onClick: () => {
+                            const pin = document.getElementById('teacher-pin-input').value.trim();
+                            if (pin === "1234") {
+                                localStorage.removeItem(STORAGE_KEY);
+                                location.reload();
+                            } else {
+                                document.getElementById('pin-error').classList.remove('hidden');
+                            }
+                        }
+                    }
+                ]
+            );
+        }
+    </script>
+</body>
+</html>
+```
